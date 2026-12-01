@@ -186,6 +186,21 @@ services:
     networks:
       - development
 
+  pipeline-dashboard:
+    build:
+      context: ./pipeline-dashboard
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - management-api
+    networks:
+      - development
+      - backend
+    profiles:
+      - demo
+
   test-runner:
     build:
       context: .

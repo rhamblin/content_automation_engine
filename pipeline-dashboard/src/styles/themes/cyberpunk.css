@@ -1,0 +1,154 @@
+/* Neon Cyberpunk Theme */
+.theme-cyberpunk {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0f;
+  --bg-node: #0f0f1a;
+  --text-primary: #ffffff;
+  --text-secondary: #666688;
+  --accent-primary: #00ffff;
+  --accent-success: #00ff88;
+  --accent-warning: #ff00ff;
+  --accent-error: #ff0044;
+  --border-color: #1a1a2a;
+  --node-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  --edge-color: #333355;
+  --edge-active-color: #00ffff;
+}
+
+/* Hex grid background */
+.theme-cyberpunk .react-flow__background {
+  background-color: #000;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.03) 0%, transparent 50%),
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Glowing neon nodes */
+.theme-cyberpunk .service-node {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.05) 0%, rgba(255, 0, 255, 0.05) 100%);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.theme-cyberpunk .service-node::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-warning));
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.theme-cyberpunk .service-node[data-status="processing"] {
+  border-color: var(--accent-primary);
+  box-shadow:
+    0 0 30px rgba(0, 255, 255, 0.5),
+    inset 0 0 20px rgba(0, 255, 255, 0.1);
+  animation: neon-glow 1.5s ease-in-out infinite;
+}
+
+.theme-cyberpunk .service-node[data-status="processing"]::before {
+  opacity: 0.5;
+}
+
+@keyframes neon-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 30px rgba(0, 255, 255, 0.5),
+      inset 0 0 20px rgba(0, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 50px rgba(0, 255, 255, 0.8),
+      inset 0 0 30px rgba(0, 255, 255, 0.2);
+  }
+}
+
+/* Glowing indicator */
+.theme-cyberpunk .node-indicator {
+  box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+}
+
+.theme-cyberpunk .node-indicator.processing {
+  background-color: var(--accent-primary);
+  animation: neon-pulse 0.5s infinite;
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--accent-primary), 0 0 20px var(--accent-primary);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--accent-primary), 0 0 40px var(--accent-primary), 0 0 60px var(--accent-primary);
+  }
+}
+
+/* Neon edges with glow */
+.theme-cyberpunk .message-edge {
+  stroke: var(--edge-color);
+  stroke-width: 1;
+}
+
+.theme-cyberpunk .message-edge.animated {
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px var(--accent-primary)) drop-shadow(0 0 10px var(--accent-primary));
+}
+
+/* Particle trail */
+.theme-cyberpunk .edge-particle {
+  fill: var(--accent-primary);
+  filter: drop-shadow(0 0 5px var(--accent-primary));
+}
+
+/* Panel styling */
+.theme-cyberpunk .app-header {
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+  background: linear-gradient(180deg, rgba(0, 255, 255, 0.05) 0%, transparent 100%);
+}
+
+.theme-cyberpunk .sidebar {
+  border-left: 1px solid rgba(0, 255, 255, 0.2);
+  background: linear-gradient(90deg, rgba(0, 255, 255, 0.02) 0%, transparent 100%);
+}
+
+.theme-cyberpunk .demo-control-panel,
+.theme-cyberpunk .job-detail-panel {
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.theme-cyberpunk .panel-title {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+  text-shadow: 0 0 10px var(--accent-primary);
+}
+
+.theme-cyberpunk .job-button {
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: transparent;
+}
+
+.theme-cyberpunk .job-button:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+.theme-cyberpunk .toggle-button.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-warning));
+  color: #000;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.theme-cyberpunk .event-type {
+  font-family: monospace;
+  text-shadow: 0 0 5px currentColor;
+}

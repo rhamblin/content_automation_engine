@@ -1,4 +1,4 @@
-.PHONY: frontend setup infra seed-images services local cleanup publish consume wp-uploader pin-maker style-editor account-analytics title-generator bg-remover news-aggregator content-strategist logs tests az-setup-entra az-deploy az-init-db az-build-push az-seed az-status az-logs az-destroy help
+.PHONY: frontend setup infra seed-images services local cleanup publish consume wp-uploader pin-maker style-editor account-analytics title-generator bg-remover news-aggregator content-strategist logs tests az-setup-entra az-deploy az-init-db az-build-push az-seed az-status az-logs az-destroy dashboard demo demo-trigger help
 
 # Default target
 .DEFAULT_GOAL := help
@@ -99,6 +99,22 @@ news-aggregator:
 content-strategist:
 	. dev-tools/dev-shell.sh && cd dev-tools && python -m linkedin.content_strategist.content_strategist
 
+dashboard:  ## Start pipeline demo dashboard only
+	docker compose \
+	  --env-file ./config/local/variables.env \
+	  -f docker-compose.yaml \
+	  -f config/local/docker-compose.override.yaml \
+	  --profile demo \
+	  up --build -d --no-deps pipeline-dashboard
+
+demo: infra services dashboard  ## Start full demo (infra + services + dashboard)
+	@echo "Demo started! Open http://localhost:3000 to see the pipeline dashboard"
+
+demo-trigger:  ## Inject a sample job to see the pipeline light up
+	@curl -s -X POST http://localhost:8000/api/pipeline/demo/trigger \
+		-H "Content-Type: application/json" \
+		-d '{"job_type": "content_generation"}' | python -m json.tool
+
 logs:
 	docker compose logs -f
 
@@ -169,6 +185,11 @@ help:  ## Show this help message
 	@echo "  make local          - Run infra → services → frontend → seed-images"
 	@echo "  make cleanup        - Stop and remove all containers"
 	@echo "  make logs           - Tail docker-compose logs"
+	@echo ""
+	@echo "Pipeline Demo Dashboard:"
+	@echo "  make dashboard      - Start pipeline dashboard (port 3000)"
+	@echo "  make demo           - Start full demo (infra + services + dashboard)"
+	@echo "  make demo-trigger   - Inject sample job to visualize pipeline"
 	@echo "  make wp-uploader      - Generate and upload content to WordPress"
 	@echo "  make pin-maker       - Create Pinterest pins (edit data/input.json)"
 	@echo "  make style-editor   - Visual style editor (add ?channel=name in URL, default: pinterest)"

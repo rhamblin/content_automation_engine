@@ -1,0 +1,252 @@
+/* Terminal/Hacker Theme */
+.theme-terminal {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-node: #0d0d0d;
+  --text-primary: #00ff00;
+  --text-secondary: #008800;
+  --accent-primary: #00ff00;
+  --accent-success: #00ff00;
+  --accent-warning: #ffff00;
+  --accent-error: #ff0000;
+  --border-color: #004400;
+  --node-shadow: none;
+  --edge-color: #003300;
+  --edge-active-color: #00ff00;
+}
+
+/* Scanline effect */
+.theme-terminal::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  z-index: 9999;
+}
+
+/* CRT curve effect */
+.theme-terminal .app {
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5);
+}
+
+/* Terminal font */
+.theme-terminal {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Grid background */
+.theme-terminal .react-flow__background {
+  background-color: #000;
+  background-image: none;
+}
+
+/* ASCII box nodes */
+.theme-terminal .service-node {
+  border-radius: 0;
+  border: 1px solid var(--accent-primary);
+  background: #000;
+  font-family: 'Courier New', Courier, monospace;
+  position: relative;
+}
+
+.theme-terminal .service-node::before {
+  content: '$ ';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  color: var(--accent-primary);
+  font-weight: bold;
+}
+
+.theme-terminal .node-title {
+  padding-left: 16px;
+  text-transform: lowercase;
+}
+
+.theme-terminal .service-node[data-status="processing"] {
+  animation: flicker 0.1s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+}
+
+.theme-terminal .service-node[data-status="processing"]::after {
+  content: '_';
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  color: var(--accent-primary);
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Terminal indicator */
+.theme-terminal .node-indicator {
+  display: none;
+}
+
+.theme-terminal .stat-label::before {
+  content: '> ';
+  color: var(--text-secondary);
+}
+
+.theme-terminal .stat-value.status-processing::after {
+  content: '...';
+  animation: dots 1s steps(3, end) infinite;
+}
+
+@keyframes dots {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
+
+/* ASCII edges */
+.theme-terminal .message-edge {
+  stroke: var(--edge-color);
+  stroke-width: 1;
+  stroke-dasharray: 4 2;
+}
+
+.theme-terminal .message-edge.animated {
+  stroke: var(--accent-primary);
+  animation: matrix-flow 0.3s linear infinite;
+}
+
+@keyframes matrix-flow {
+  to {
+    stroke-dashoffset: -6;
+  }
+}
+
+/* Terminal handles */
+.theme-terminal .node-handle {
+  background-color: var(--accent-primary) !important;
+  border-radius: 0 !important;
+  width: 6px !important;
+  height: 6px !important;
+}
+
+/* Panel styling */
+.theme-terminal .app-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-terminal .app-title::before {
+  content: '[root@pipeline ~]# ';
+  color: var(--text-secondary);
+  font-size: 0.8em;
+}
+
+.theme-terminal .sidebar {
+  border-left: 1px solid var(--border-color);
+}
+
+.theme-terminal .demo-control-panel,
+.theme-terminal .job-detail-panel {
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+}
+
+.theme-terminal .panel-title {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.theme-terminal .panel-title::before {
+  content: '## ';
+  color: var(--text-secondary);
+}
+
+.theme-terminal .job-button {
+  border-radius: 0;
+  border: 1px solid var(--border-color);
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.theme-terminal .job-button:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: rgba(0, 255, 0, 0.1);
+}
+
+.theme-terminal .button-label::before {
+  content: './';
+  color: var(--text-secondary);
+}
+
+.theme-terminal .button-description {
+  font-style: normal;
+}
+
+.theme-terminal .button-description::before {
+  content: '# ';
+}
+
+.theme-terminal .toggle-group {
+  border-radius: 0;
+  border: 1px solid var(--border-color);
+}
+
+.theme-terminal .toggle-button {
+  border-radius: 0;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.theme-terminal .toggle-button.active {
+  background-color: var(--accent-primary);
+  color: #000;
+}
+
+.theme-terminal .event-item,
+.theme-terminal .job-item {
+  border-radius: 0;
+  border-left: 2px solid var(--border-color);
+}
+
+.theme-terminal .event-type {
+  border-radius: 0;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.theme-terminal .event-type::before {
+  content: '[';
+}
+
+.theme-terminal .event-type::after {
+  content: ']';
+}
+
+.theme-terminal .connection-status .status-text {
+  text-transform: uppercase;
+}
+
+.theme-terminal .status-dot {
+  border-radius: 0;
+}
+
+/* Matrix-like text effect on certain elements */
+.theme-terminal .job-id {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 5px var(--accent-primary); }
+  50% { text-shadow: 0 0 10px var(--accent-primary), 0 0 20px var(--accent-primary); }
+}

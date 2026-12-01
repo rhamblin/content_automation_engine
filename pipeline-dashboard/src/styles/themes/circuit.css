@@ -1,0 +1,120 @@
+/* Circuit Board (PCB) Theme */
+.theme-circuit {
+  --bg-primary: #0a1f0a;
+  --bg-secondary: #0d2910;
+  --bg-node: #143214;
+  --text-primary: #c9a227;
+  --text-secondary: #7a9a5a;
+  --accent-primary: #c9a227;
+  --accent-success: #00ff88;
+  --accent-warning: #ffcc00;
+  --accent-error: #ff4444;
+  --border-color: #2a4a2a;
+  --node-shadow: 0 4px 12px rgba(201, 162, 39, 0.2);
+  --edge-color: #4a6a3a;
+  --edge-active-color: #c9a227;
+}
+
+/* Circuit board grid background */
+.theme-circuit .react-flow__background {
+  background-image:
+    linear-gradient(rgba(201, 162, 39, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 39, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* IC chip style nodes */
+.theme-circuit .service-node {
+  border-radius: 2px;
+  border-width: 3px;
+  position: relative;
+}
+
+.theme-circuit .service-node::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 15px;
+  right: 15px;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--accent-primary) 2px, transparent 2px,
+    transparent 8px, var(--accent-primary) 8px
+  );
+  background-size: 10px 100%;
+}
+
+.theme-circuit .service-node::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 15px;
+  right: 15px;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--accent-primary) 2px, transparent 2px,
+    transparent 8px, var(--accent-primary) 8px
+  );
+  background-size: 10px 100%;
+}
+
+.theme-circuit .service-node[data-status="processing"] {
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.5), inset 0 0 10px rgba(0, 255, 136, 0.1);
+}
+
+/* LED indicator */
+.theme-circuit .node-indicator {
+  box-shadow: 0 0 8px currentColor;
+}
+
+.theme-circuit .node-indicator.processing {
+  background-color: var(--accent-success);
+  box-shadow: 0 0 12px var(--accent-success);
+  animation: led-blink 0.5s infinite;
+}
+
+@keyframes led-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--accent-success); }
+  50% { opacity: 0.7; box-shadow: 0 0 6px var(--accent-success); }
+}
+
+/* Copper trace edges */
+.theme-circuit .message-edge {
+  stroke: #8b6914;
+  stroke-width: 3;
+}
+
+.theme-circuit .message-edge.animated {
+  stroke: var(--accent-primary);
+  filter: drop-shadow(0 0 3px rgba(201, 162, 39, 0.5));
+}
+
+/* Solder point handles */
+.theme-circuit .node-handle {
+  background-color: #c0c0c0 !important;
+  border: 2px solid #8b6914 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 4px rgba(201, 162, 39, 0.5);
+}
+
+/* Panel styling */
+.theme-circuit .demo-control-panel,
+.theme-circuit .job-detail-panel {
+  border: 2px solid var(--border-color);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.theme-circuit .job-button {
+  border: 2px solid var(--border-color);
+}
+
+.theme-circuit .job-button:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(201, 162, 39, 0.3);
+}
+
+.theme-circuit .toggle-button.active {
+  background-color: var(--accent-primary);
+  color: #0a1f0a;
+  font-weight: 600;
+}

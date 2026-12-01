@@ -12,7 +12,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from management_api.routers import auth, health, niches, pinterest
+from management_api.routers import auth, health, niches, pinterest, pipeline, pipeline_sse, pipeline_ws
 
 logger = AppLogger(__name__)
 settings = load_settings()
@@ -65,3 +65,6 @@ app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(niches.router)
 app.include_router(pinterest.router)
+app.include_router(pipeline.router)
+app.include_router(pipeline_sse.router)
+app.include_router(pipeline_ws.router)
