@@ -19,7 +19,7 @@ From one keyword ("coconut pancakes") and one base photo, the engine produces a 
   </tr>
 </table>
 
-The headline, tagline and watermark are rendered onto the photo using the niche's visual style. The copy comes from the LLM, written in the niche's persona for its target audiences.
+The headline and tagline are rendered onto the photo using the niche's visual style. The copy comes from the LLM, written in the niche's persona for its target audiences.
 
 ## How it works
 
