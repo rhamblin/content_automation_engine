@@ -15,7 +15,7 @@ From one keyword ("coconut pancakes") and one base photo, the engine produces a 
   </tr>
   <tr>
     <td><img src="./doc-assets/examples/coconut-pancakes-base.jpg" alt="Base photo of coconut pancakes with banana" width="420"></td>
-    <td><img src="./doc-assets/examples/coconut-pancakes-pin.jpg" alt="Generated Pinterest pin: Fluffy Coconut Pancakes with Fresh Banana" width="280"></td>
+    <td><img src="./doc-assets/examples/coconut-pancakes-pin-v2.jpg" alt="Generated Pinterest pin: Fluffy Coconut Pancakes with Fresh Banana" width="280"></td>
   </tr>
 </table>
 
